@@ -6,8 +6,30 @@ class PageParametre extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text("Parametres"))
-        );
+      drawer: Drawer(
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            DrawerHeader(
+              decoration: BoxDecoration(
+                color: const Color.fromARGB(255, 76, 167, 243),
+              ),
+              child: Text(
+                "Menu",
+                style: TextStyle(color: Colors.white, fontSize: 24),
+              ),
+            ),
+            ListTile(
+              leading: Icon(Icons.home),
+              title: Text("Accueil"),
+              onTap: () {
+                Navigator.pushNamed(context, "/page_accueil");
+              },
+            ),
+          ],
+        ),
+      ),
+      appBar: AppBar(title: Text("Parametres")),
+    );
   }
 }
